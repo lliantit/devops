@@ -1,4 +1,4 @@
-replicaCount: 1
+replicaCount: 2
 
 image:
   repository: delivery-api
@@ -42,3 +42,17 @@ mongodb:
 ingress:
   enabled: false
   host: delivery.local
+
+rollout:
+  enabled: false
+  strategy: canary
+  canary:
+    steps:
+      - setWeight: 25
+      - pause:
+          duration: 20s
+      - setWeight: 50
+      - pause: {}
+      - setWeight: 75
+      - pause:
+          duration: 15s

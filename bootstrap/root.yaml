@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/lliantit/devops.git
-    targetRevision: lab-5
+    targetRevision: lab-6
     path: argocd-apps
   destination:
     server: https://kubernetes.default.svc
